@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>🎉 Happy Birthday, Papi!</title>
+  <style>
+    :root{
+      --bg1:#0f172a;
+      --bg2:#1f2937;
+      --card: rgba(17, 24, 39, 0.88);
+      --text:#f9fafb;
+      --muted: rgba(249,250,251,.75);
+      --accent:#fbbf24;
+      --btn:#f59e0b;
+      --btnText:#111827;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      min-height:100vh;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      color:var(--text);
+      background:
+        radial-gradient(900px 500px at 20% 10%, #374151 0%, transparent 60%),
+        radial-gradient(700px 400px at 80% 20%, #7c2d12 0%, transparent 55%),
+        linear-gradient(160deg, var(--bg1), var(--bg2));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+      overflow:hidden;
+    }
+    .wrap{width:min(760px, 100%);}
+    .card{
+      background: var(--card);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.10);
+      border-radius: 22px;
+      padding: 32px 28px;
+      box-shadow: 0 24px 70px rgba(0,0,0,0.45);
+      text-align:center;
+      position:relative;
+    }
+    h1{
+      margin:0 0 10px;
+      font-size: clamp(30px, 4.5vw, 48px);
+      letter-spacing:.3px;
+    }
+    .sub{
+      margin:0 0 22px;
+      color:var(--muted);
+      font-size:18px;
+      line-height:1.5;
+    }
+    .pill{
+      display:inline-block;
+      padding:8px 14px;
+      border-radius:999px;
+      background: rgba(251,191,36,.14);
+      border:1px solid rgba(251,191,36,.28);
+      color: rgba(255,255,255,.95);
+      font-size:14px;
+      margin-bottom:16px;
+    }
+    button{
+      border:0;
+      border-radius: 18px;
+      padding: 16px 22px;
+      font-weight: 800;
+      font-size: 18px;
+      cursor:pointer;
+      background: linear-gradient(135deg, var(--btn), #fde68a);
+      color: var(--btnText);
+      box-shadow: 0 12px 28px rgba(245,158,11,.28);
+      transition: transform .08s ease, filter .2s ease;
+    }
+    button:hover{filter:brightness(1.05);}
+    button:active{transform: translateY(1px) scale(0.99);}
+
+    .reveal{
+      display:none;
+      margin-top:26px;
+      padding:22px;
+      border-radius:18px;
+      background: rgba(251,191,36,.10);
+      border:1px solid rgba(251,191,36,.28);
+      animation: pop .35s ease-out;
+    }
+    @keyframes pop{from{transform:scale(.98);opacity:.2}to{transform:scale(1);opacity:1}}
+
+    .giftTitle{
+      font-size:22px;
+      margin:0 0 6px;
+    }
+    .big{
+      font-size: clamp(26px, 4vw, 36px);
+      margin: 6px 0 10px;
+      font-weight:900;
+    }
+    .msg{
+      margin:0;
+      font-size:17px;
+      line-height:1.55;
+      color: rgba(255,255,255,.95);
+    }
+    .from{
+      margin-top:14px;
+      font-size:15px;
+      color: rgba(255,255,255,.85);
+      font-weight:700;
+    }
+
+    /* Confetti */
+    .confetti{
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      overflow:hidden;
+      z-index:9999;
+    }
+    .confetti i{
+      position:absolute;
+      width:10px; height:14px;
+      top:-20px;
+      border-radius:3px;
+      opacity:.95;
+    }
+
+    .footer{
+      margin-top:18px;
+      font-size:13px;
+      color: rgba(249,250,251,.55);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <div class="card">
+      <div class="pill">🎂 Happy Birthday, Papi</div>
+      <h1>We’re celebrating you today 🎉</h1>
+      <p class="sub">
+        We couldn’t let your birthday pass without something special.
+        Press the button when you’re ready…
+      </p>
+
+      <button id="revealBtn">Press to open your birthday surprise 🎁</button>
+
+      <div class="reveal" id="revealBox">
+        <div class="giftTitle">Your gift is…</div>
+        <div class="big">🍽️ $100 to Hanover Chop House</div>
+        <p class="msg">
+          Check your email for a gift card to <strong>Hanover Chop House</strong>.<br>
+          Hope you can have a great dinner with everything you want!
+        </p>
+        <div class="from">Love, Lauren (LuLu) ❤️</div>
+      </div>
+
+      <div class="footer">
+        Hope today is filled with good food, family, and cake.
+      </div>
+    </div>
+  </div>
+
+  <div class="confetti" id="confetti"></div>
+
+  <script>
+    const revealBtn = document.getElementById('revealBtn');
+    const revealBox = document.getElementById('revealBox');
+    const confetti  = document.getElementById('confetti');
+
+    function rand(min, max){ return Math.random() * (max - min) + min; }
+
+    function launchConfetti(){
+      confetti.innerHTML = "";
+      const count = 160;
+      const colors = ["#fbbf24","#fde68a","#34d399","#60a5fa","#f472b6","#a78bfa"];
+
+      for(let i=0;i<count;i++){
+        const piece = document.createElement('i');
+        piece.style.left = rand(0, 100) + "vw";
+        piece.style.background = colors[Math.floor(Math.random()*colors.length)];
+        piece.style.width = rand(6, 12) + "px";
+        piece.style.height = rand(8, 16) + "px";
+        confetti.appendChild(piece);
+
+        piece.animate(
+          [{ transform: `translateY(-20px) rotate(0deg)` },
+           { transform: `translateY(110vh) rotate(${rand(540, 900)}deg)` }],
+          { duration: rand(1800, 3200), delay: rand(0, 200), easing: "linear", fill: "forwards" }
+        );
+      }
+      setTimeout(()=> confetti.innerHTML = "", 4200);
+    }
+
+    revealBtn.addEventListener('click', () => {
+      revealBox.style.display = "block";
+      revealBtn.disabled = true;
+      revealBtn.textContent = "Surprise opened 🎉";
+      launchConfetti();
+    });
+  </script>
+</body>
+</html>
